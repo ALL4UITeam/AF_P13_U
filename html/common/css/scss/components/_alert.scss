@@ -1,0 +1,159 @@
+@use "sass:map";
+@use '../utils' as *;
+
+.user-info-container{
+  border-radius: 10px;
+  background-color: #f9f9fa;
+  border: 1px solid #f0f0f0;
+  padding: 23px;
+  @media (max-width:map.get($media,lg)) {
+      padding: 14px;
+  }
+  strong{
+      background: url(#{$src}/support/!.png) 0 50% no-repeat;
+      color: #555555;
+      font-weight: 700;
+      font-size: 15px;
+      padding-left: 27px;
+      @media (max-width:map.get($media,lg)) {
+          padding-left: 20px;
+          font-size: 13px;
+          background-size: auto 14px;
+      }
+  }
+  p{
+      color: #717171;
+      margin-top: 10px;
+      line-height: 1.4;
+      font-size: 14px;
+      @media (max-width:map.get($media,lg)) {
+          font-size: 11px;
+      }
+  }
+  > div{
+      div{
+          +div{margin-top: 4px;}
+          display: flex;
+          align-items: baseline;
+          font-size: 14px;
+          color: #717171;
+          span{
+              display: inline-block;
+              flex-shrink: 1;
+              white-space: nowrap;
+              color: #555555;
+          }
+      }
+  }
+}
+
+.boxing-cont{
+    border-top: 2px solid #000;
+    background-color: #f6f6f6;
+    padding: 25px;
+    @media (max-width: map.get($media, lg)) {
+        padding: 20px 15px;
+    }
+    .title{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+        padding-bottom: 10px;
+        .text{
+            color: #000;
+        }
+
+    }
+}
+.boxing{
+  &-alert{
+      border-radius: 10px;
+      padding: 30px;
+      position: relative;
+      min-height: 200px;
+      @media (max-width: map.get($media,lg)) {
+        padding: 15px;
+      }
+      &-title{
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        padding: 0 45px 15px;
+        font-size: 20px;
+        font-weight: 500;
+        margin: 0 -30px;
+        @media (max-width: map.get($media,lg)) {
+          font-size: 14px;
+          padding: 12px 25px;
+          margin: 0 -15px;
+        }
+      }
+      &-content{
+        .btn-grids{
+          display: flex;
+          flex-wrap: wrap;
+          margin-top: 20px;
+          gap:15px;
+        }
+      }
+      &.warning{
+          border:1px solid #ed7031;
+          background-color: #fef8f4;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+      &.info{
+          color:#004085;
+          background-color: #cce5ff;
+          border: 1px solid #b8daff;
+      }
+      &.success{
+          border:1px solid #2da34f;
+          background-color: #edfaf1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+      .btn-Appeal{
+          position: absolute;
+          right: 30px;
+          top: 50%;
+          transform: translateY(-50%);
+      }
+  }
+}
+
+
+.alert{
+    background-color: #f9f9fa;
+    border-radius: 10px;
+    padding: 23px;
+    border: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #717171;
+}
+
+$alert-types: info, error, danger, warning, success;
+
+.alert {
+  &-icon {
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    margin-bottom: 15px;
+    height: 44px;
+  }
+
+  @each $type in $alert-types {
+    &-#{$type} {
+      .alert-icon {
+        background-image: url("#{$src}/alert-#{$type}.png");
+      }
+    }
+  }
+  &-text {
+    text-align: center;
+    color: #000;
+    font-size: 14px;
+  }
+}

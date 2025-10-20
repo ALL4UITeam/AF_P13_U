@@ -1,0 +1,40 @@
+@use "sass:map";
+@use '../utils' as *;
+
+.text-brand-400{
+    color: var(--brand-color) !important;
+}
+
+.text-blue-400{
+    color: var(--primary-color) !important;
+}
+
+.text-gray-400{
+    color: var(--gray-color) !important;
+}
+
+.text-danger-400{
+    color: var(--danger-color) !important;
+}
+
+.text-green-400{
+    color: var(--success-color) !important;
+}
+
+.text-orange-700{
+    color: var(--orange-color) !important;
+}
+
+.text-warning-700{
+    color: var(--warning-color) !important;
+}
+
+.text-underline{
+    text-decoration: underline;
+}
+.text-sm{
+    font-size: 15px;
+    @media (max-width: map.get($media,md)) {
+        font-size: 12px;
+    }
+}

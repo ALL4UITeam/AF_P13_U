@@ -1,0 +1,74 @@
+@use "sass:map";
+@use '../utils' as *;
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 40px;
+    @media (max-width: map.get($media,lg)) {
+        gap: 0 4px
+    }
+}
+
+.pagination a,
+.pagination span {
+    &:not(.page-move){
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        text-decoration: none;
+        color: #717171;
+        border-radius: 4px;
+        @media (max-width: map.get($media,lg)) {
+            width: 30px;
+            height: 30px;
+        }
+    }
+    &.page-move{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #555555;
+    }
+}
+
+.pagination a:hover {
+    &:not(.page-move){
+        background-color: #f1f1f1;
+    }
+}
+
+.pagination .active {
+    background-color: #333;
+    color: #fff !important;
+    pointer-events: none;
+}
+
+.pagination .prev,
+.pagination .next {
+    background-repeat: no-repeat;
+    height: 40px;
+    @media (max-width: map.get($media,lg)) {
+        font-size: 0;
+        background-size: 6px auto;
+    }
+}
+
+.pagination .prev{
+    background-image: url(#{$src}/component/paging-prev.png);
+    background-position: 0 50%;
+    padding-left: 18px;
+    width: auto;
+    margin-right: 10px;
+}
+.pagination .next{
+    background-image: url(#{$src}/component/paging-next.png);
+    background-position: 100% 50%;
+    padding-right: 18px;
+    width: auto;
+    padding-left: 10px;
+}

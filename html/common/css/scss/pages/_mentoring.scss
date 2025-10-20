@@ -1,0 +1,56 @@
+@use "sass:map";
+@use '../utils' as *;
+.mentoring{
+    display: flex;
+    flex-direction: column;
+    gap: 20px 0;
+    .grid+.grid{margin-top: 24px;}
+}
+
+.border-rows:has(.border-areement){
+    .border-rows-content{
+        margin: 0;
+    }
+}
+
+.mentoring{
+    .border-areement{
+        .text-view{
+            background-color: #fff;
+            border: 1px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+        }
+    }
+}
+
+.border-areement{
+    .text-view{
+        margin-top: 15px;
+        font-size: var(--font-size-body);
+        max-height: 200px;
+        overflow-y: auto;
+        font-size: 14px;
+    }
+}
+.areement-select{
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    p{
+        color: #555;
+        font-size: var(--font-size-body);
+        margin-right: 30px;
+    }
+    .cs-checkbox+.cs-checkbox{
+        margin-left: 20px;
+    }
+    @media (max-width: map.get($media,lg)) {
+        display: block;
+        p{
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .cs-checkbox+.cs-checkbox{margin-left: 10px;}
+    }
+}

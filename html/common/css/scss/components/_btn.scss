@@ -1,0 +1,241 @@
+@use "sass:map";
+@use '../utils' as *;
+
+
+
+/* 기본 버튼 */
+.btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: var(--button-fontsize-default);
+    height: var(--button-height-default);
+    vertical-align: top;
+    &-xs{
+        height: var(--button-height-xs);
+        font-size: var(--button-fontsize-xs);
+        padding: 0 16px;
+    }
+    &-sm{
+        height: var(--button-height-sm);
+        font-size: var(--button-fontsize-sm);
+        padding: 0 16px;
+    }
+    &-lg{
+        height: var(--button-height-lg);
+        font-size: var(--button-fontsize-lg);
+        padding: 0 24px;
+        @media (max-width: map.get($media,lg)) {
+            padding: 0 20px;
+        }
+    }
+    &-xl{
+        height: var(--button-height-xl);
+        font-size: var(--button-fontsize-xl);
+        padding: 0 30px;
+        font-size: 19px;
+        @media (max-width: map.get($media,lg)) {
+            padding: 0 24px;
+            height: 48px;
+        }
+    }
+}
+
+
+/* 면버튼 */
+.btn-primary{
+    background-color: #2da34f;
+    color: #fff;
+    &:hover,
+    &:focus{
+        background-color: #25813e;
+    }
+}
+.btn-dark{
+    background-color: #333333;
+    color: #fff;
+    opacity: 1;
+    &:hover,
+    &:focus{
+        opacity: 0.8;
+    }
+}
+/* 선버튼 */
+[class*="btn-"] {
+    &.round {
+        border-radius: 30px;
+    }
+}
+.btn-outline-primary{
+    border:1px solid #2da34f;border-radius:8px;color: #2da34f;background-color: #fff;
+    &.current,
+    &:hover,
+    &:focus{
+        color: #fff;
+        background-color: #2da34f;
+    }
+}
+.btn-outline-black{
+    border:1px solid #555555;border-radius:8px;color: #555555;background-color: #fff;
+    &.current,
+    &:hover,
+    &:focus{
+        color: #fff;
+        background-color: #555555;
+    }
+}
+
+.btn-outline-gray{
+    border:1px solid #dedede;border-radius:8px;color: #555555;background-color: #fff;
+    &.current,
+    &:hover,
+    &:focus{
+        color: #fff;
+        background-color: #333333;
+        border-color: #333333;
+    }
+}
+
+.btn-outline-danger{
+    border:1px solid #d22c2c;border-radius:8px;color: #d22c2c;background-color: #fff;
+    &.current,
+    &:hover,
+    &:focus{
+        background-color: #d22c2c;
+        color: #fff;
+    }
+}
+
+.btn-outline-warning{
+    border:1px solid #ed7031;border-radius:8px;color: #ed7031;background-color: #fff;
+    &.current,
+    &:hover,
+    &:focus{
+        background-color: #ed7031;
+        color: #fff;
+    }
+}
+
+/* 탭버튼 */
+.btn-tab-white{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: transparent;
+    border: 0;
+    color: #555;
+    font-size: 19px;
+    height: 56px;
+    min-width:158px;
+    &::after{
+        content:"";
+        background: #c6c6c6;
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        margin-top: -12px;
+        width: 1px;
+        height: 24px;
+    }
+    &.selected{
+        font-weight: 700;
+        color: #fff;
+        background-color: #333333;
+        border-radius: 8px;
+        &::after{
+            opacity: 0;
+        }
+    }
+    @media (max-width: map.get($media,lg)) {
+        font-size: 14px;
+        height: 45px;
+    }
+    @media (max-width: map.get($media,md)) {
+        font-size: 13px;
+        height: 40px;
+        min-width: 140px;
+    }
+}
+
+
+/* 버튼 구조화 */
+.function-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 40px;
+    &.left{
+        justify-content: flex-start;
+        gap:0 12px;
+    }
+    &.right{
+        justify-content: flex-end;
+        gap:0 12px;
+    }
+    &.center{
+        justify-content: center;
+        gap:0 12px;
+    }
+    > div{
+        display: flex;
+        gap:0 12px;
+    }
+    @media (max-width: map.get($media,lg)) {
+        &.mobile\:w-auto{
+            justify-content: flex-start;
+            gap: 0 7px;
+            > div{
+                //display: grid;
+                //grid-template-columns: repeat(2,minmax(0,1fr));
+                width: 100%;
+                gap: 0 5px;
+                .btn{
+                    width: 100%;
+                }
+            }
+        }
+        &.mobile\:w-full{
+            flex-direction: column;
+            gap:7px 0;
+            > div{
+                width: 100%;
+                flex-direction: column;
+                gap:5px 0;
+                .btn{
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+/* 아이콘 버튼 */
+
+.btn-del{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    background-color: #ffffff;
+    border: 1px solid #c6c6c6;
+    border-radius: 4px;
+    width: 36px;
+    height: 36px;
+    transition: all 0.25s;
+    &::before{
+        display: inline-block;
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: url(#{$src}/icon-del.png) no-repeat center / 100% 100%;
+    }
+    &:hover,
+    &:focus{
+        background-color: #f3f4f5;
+    }
+}

@@ -1,0 +1,14 @@
+@use "sass:map";
+@use '../utils' as *;
+
+
+.btn:has(.icon-send){
+    gap:0 8px;
+}
+.input-combie{
+    display: flex;
+    gap:0 8px;
+    .btn{
+        white-space: nowrap;
+    }
+}

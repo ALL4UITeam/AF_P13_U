@@ -1,0 +1,91 @@
+
+@use "sass:map";
+@use '../utils' as *;
+
+.search-comm{
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 30px 20px;
+    line-height: 1;
+    gap:0 20px;
+    @media (max-width: map.get($media,xl)) {
+        flex-direction: column;
+        gap:10px 0;
+    }
+    @media (max-width: map.get($media,lg)) {
+        padding: 20px 12px;
+    }
+    .search-comm-submit{
+        @media (max-width: map.get($media,xl)) {
+            flex: 1 1 100%; /* grow, shrink, basis */
+            display: flex;
+            justify-content: center;
+        }
+    }
+    .cs-datepicker-set{
+        width: auto;
+    }
+    .frm{
+        display: flex;
+        align-items: center;
+        gap:0 20px;
+        @media (max-width: map.get($media,xl)) {
+            width: 100%;
+        }
+        @media (max-width: map.get($media,lg)) {
+            gap:0 10px;
+        }
+        > div{
+            display: flex;
+            align-items: center;
+            gap:0 20px;
+            @media (max-width: map.get($media,xl)) {
+                width: 50%;
+            }
+            @media (max-width: map.get($media,lg)) {
+                gap:0 10px;
+            }
+        }
+        .frm-full{
+            width: 100%;
+            .cs-datepicker-set{
+                flex-grow: 1;
+            }
+        }
+        strong{
+            color: #1d1d1d;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            flex-grow: 0;
+            flex-basis: 74px;
+            white-space: nowrap;
+            font-size: 17px;
+            padding-left: 10px;
+            //width: 74px;
+            &::before{
+                content:"";
+                display: inline-block;
+                //position: absolute;
+                margin-right: 4px;
+                width: 2px;
+                height: 2px;
+                background-color: #373737;
+            }
+            @media (max-width: map.get($media,lg)) {
+                font-size: 12px;
+                padding-left: 5px;
+                flex-basis: 50px;
+                justify-content: flex-end;
+            }
+        }
+        .cs-input{
+            flex-grow:1;
+            @media (max-width: map.get($media,lg)) {
+                //width: 100%;
+            }
+        }
+    }
+}

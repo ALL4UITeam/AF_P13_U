@@ -1,0 +1,9 @@
+@use "sass:map";
+@use '../utils' as *;
+
+.edit-template{
+    border-top: 2px solid #000;
+    background-color: #f6f6f6;
+    padding: 25px;
+    .input-group+.input-group{margin-top: 24px;}
+}

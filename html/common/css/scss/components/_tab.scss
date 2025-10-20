@@ -1,0 +1,225 @@
+@use "sass:map";
+@use '../utils' as *;
+
+/* 탭 */
+.ui-btn-track{
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    &:has(.btn-tab1){
+        background-color: #eeeeee;
+        border-radius: 7px;
+    }
+    @media (max-width: map.get($media,xl)) {
+        justify-content: flex-start;
+    }
+    &.full{
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(0,1fr));
+        overflow: visible;
+        margin-bottom: 40px;
+        .btn-tab1{width: auto;}
+    }
+}
+
+.ng-tab{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(0,1fr));
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    .ng-tab-item{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #eeeeee;
+        color: #555555;
+        height: 56px;
+        font-size: 19px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: all 0.25s;
+        &.selected{
+            background-color: #333333;
+            color: #fff;
+            border-radius: 5px;
+            &::after{
+                opacity: 0;
+            }
+        }
+        +.ng-tab-item{
+            position: relative;
+            &::after{
+                display: block;
+                content:"";
+                position: absolute;
+                left: 0;
+                top: 50%;
+                width: 1px;
+                height: 24px;
+                background-color: #c6c6c6;
+                transform: translateY(-50%);
+            }
+        }
+    }
+    
+    @media (max-width:map.get($media,lg)) {
+        width: auto;
+        height: 45px;
+        font-size: 15px;
+        padding: 0 15px;
+    }
+    &-panel{
+        display: none;
+        &.show{
+            display: block;
+        }
+    }
+}
+
+.ng-tab2{
+    display: flex;
+    margin-bottom: 30px;
+    gap:0 8px;
+    &.mb-none{
+        margin-bottom: 0;
+    }
+    .ng-tab-item{
+        height: 48px;
+        color: #717171;
+        border-radius: 7px;
+        border: 1px solid #d8d8d8;
+        transition: all 0.25s;
+        padding: 0 20px;
+        &.selected{
+            font-weight: 500;
+            color: #2da34f;
+            border-color: #2da34f;
+        }
+    }
+}
+
+.btn-tab1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eeeeee;
+    color: #555555;
+    border-radius: 7px;
+    width: 156px;
+    height: 56px;
+    font-size: 19px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    &.current{
+        font-weight: 700;
+        color: #fff;
+        background-color: #333333;
+    }
+    &+.btn-tab1{
+        position: relative;
+        &::after{
+            content:"";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 1px;
+            height: 24px;
+            background-color: #c6c6c6;
+            transform: translateY(-50%);
+        }
+    }
+    @media (max-width:map.get($media,lg)) {
+        width: auto;
+        height: 45px;
+        font-size: 15px;
+        padding: 0 15px;
+    }
+}
+
+.ui-btn-track{
+    &:has(.btn-tab2){
+        gap:0 8px;
+    }
+}
+
+.btn-tab2{
+    color: #717171;
+    border-radius: 5px;
+    border: 1px solid #d9d9d9;
+    background-color: #fff;
+    white-space: nowrap;
+    font-size: 17px;
+    height: 48px;
+    padding: 0 24px;
+    &.current{
+        color: var(--brand-color);
+        border-color: var(--brand-color);
+    }
+    @media (max-width:map.get($media,lg)) {
+        font-size: 13px;
+        height: 40px;
+        padding: 0 17px;
+    }
+}
+
+
+
+/*
+    제목 기능 탭
+*/
+.CommTab-function{
+    display: grid;
+    background-color: #eee;
+    border-radius: 7px;
+    margin-bottom: 40px;
+    &.length-2{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        > button,
+        > a{
+            
+        }
+    }
+    &.length-3{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    &.length-4{
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .btn-tab-white{
+        &:first-child{
+            &::after{display: none;}
+        }
+    }
+}
+/*
+    슬라이드 탭
+*/
+.CommTab-Slider{
+    background-color: #eeeeee;
+    border-radius: 7px;
+    position: relative;
+    .splide__arrow {
+        border: 1px solid #e4e4e4;
+        background-color: #fff;
+        background-repeat: no-repeat;
+        background-position: 50% 50%;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        height: 40px;
+        width: 40px;
+        opacity: 1;
+        svg{
+            display: none;
+        }
+        &:disabled{opacity: 0;}
+    }
+    .splide__arrow--prev{background-image: url(#{$src}/top-prev.png);transform: translate(-50%,-50%);left: 0;}
+    .splide__arrow--next{background-image: url(#{$src}/top-next.png);transform: translate(50%,-50%);right: 0;}
+    .btn-tab-white{
+        width: 100%;
+    }
+    .fir .btn-tab-white::after{display: none;}
+}

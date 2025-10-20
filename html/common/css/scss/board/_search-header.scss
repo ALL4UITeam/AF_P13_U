@@ -1,0 +1,201 @@
+@use "sass:map";
+@use '../utils' as *;
+.search-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    .search-count{
+        color: #000000;
+        font-weight: 700;
+        font-size: 25px;
+        b{
+            color: #2da34f;
+        }
+    }
+}
+.board-search-filter{
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    padding: 30px 35px;
+    margin-bottom: 50px;
+    &.mt-0{margin-top: 0 !important;}
+    @media (max-width: map.get($media,lg)) {
+        padding: 17px;
+        margin-bottom: 30px;
+    }
+    >div{
+        position: relative;
+    }
+    strong{
+        display: inline-block;
+        position: relative;
+        vertical-align: middle;
+        color: #1d1d1d;
+        white-space: nowrap;
+        font-weight: 400;
+        padding-left: 10px;
+        flex-basis: 140px;
+        flex-shrink: 0;
+        @media (max-width: map.get($media,lg)) {
+            flex-basis: auto;
+        }
+        &::after{
+            content:"";
+            width: 2px;
+            height: 2px;
+            background: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            margin-top: -1px;
+            left: 0;
+        }
+    }
+    .rows{
+        display: flex;
+        align-items: center;
+        padding-right: 160px;
+        +.rows{
+            margin-top: 10px;
+        }
+        @media (max-width: map.get($media,lg)) {
+            padding-right: 0;
+            flex-direction: column;
+            align-items: baseline;
+            gap:7px 0;
+        }
+    }
+    .search-input{
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(0,1fr));
+        flex-grow: 1;
+        gap:0 10px;
+        select.cs-input{
+            width: 100%;
+        }
+        .input-keyword{
+            flex-grow: 1;
+            @media (max-width: map.get($media,lg)) {
+                width: 100%;
+            }
+        }
+        @media (max-width: map.get($media,lg)) {
+            display: flex;
+            flex-direction: column;
+            align-items: baseline;
+            width: 100%;
+            gap: 5px 0;
+            select.cs-input{
+                width: 100%;
+            }
+        }
+    }
+    .cs-datepicker-set{
+        &:not(.autos){
+            flex-grow: 1;
+            width: auto;
+        }
+        @media (max-width: map.get($media,md)) {
+            width: 100%;
+            flex-basis: auto;
+        }
+    }
+    .cs-input-date{
+        flex-basis: 170px;
+        flex-grow: 0;
+        @media (max-width: map.get($media,lg)) {
+            flex-grow: 1;
+        }
+        
+    }
+    .serach-buttons{
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        .btn-search-reset{
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            background-color: #fff;
+            background-image: url(#{$src}/reset.png);
+            background-repeat: no-repeat;
+            background-position: 50% 50%;
+            border: 1px solid #555555;
+            font-size: 0;
+            @media (max-width: map.get($media,lg)) {
+                // height: 34px;
+                // width: 34px;
+                background-size: 14px auto;
+            }
+        }
+        @media (max-width: map.get($media,lg)) {
+            position: static;
+            display: flex;
+            align-items: center;
+            padding-top: 10px;
+            justify-content: center;
+            gap: 0 10px;
+        }
+    }
+    
+}
+.board-utils-group{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    .strong{
+        font-weight: 700;
+        color: #000;
+        b{
+            color: var(--brand-color);
+        }
+    }
+    @media (max-width: map.get($media,lg)) {
+        flex-direction: column-reverse;
+        align-items: baseline;
+        gap: 7px 0;
+    }
+}
+
+.board-search-group{
+    display: flex;
+    gap: 0 10px;
+    input.cs-input{
+        width: 310px;
+    }
+    select.cs-input{
+        min-width:145px;
+    }
+    @media (max-width: map.get($media,lg)) {
+        flex-direction: column;
+        gap: 5px 0;
+        width: 100%;
+        background-color: #f2f2f2;
+        border-radius: 10px;
+        padding: 12px;
+        >form{
+            display: flex;
+            flex-direction: column;
+            gap: 5px 0;
+        }
+        input.cs-input{
+            width: 100%;
+        }
+        select.cs-input{
+            width: 100%;
+        }
+    }
+}
+.board-link-group{
+    display: flex;
+    align-items: center;
+    gap:0 5px;
+}
+
+.CommTab-Slider{
+    +.search-header{
+        margin-top: 30px;
+    }
+}

@@ -1,0 +1,141 @@
+html, body {
+  height: 100%;
+}
+
+.error-icon-warning {
+  display: inline-block;
+  vertical-align: middle;
+  width: 100px;
+  height: 90px;
+  font-size: 0;
+  background-image: url("../images/common/error_icon_warning.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: -2px;
+  background-size: 100% 100%;
+}
+
+.error-icon-404 {
+  display: inline-block;
+  vertical-align: middle;
+  width: 100px;
+  height: 90px;
+  font-size: 0;
+  background-image: url("../images/common/error_icon_404.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: -2px;
+  background-size: 100% 100%;
+}
+
+.error-icon-400 {
+  display: inline-block;
+  vertical-align: middle;
+  width: 100px;
+  height: 90px;
+  font-size: 0;
+  background-image: url("../images/common/error_icon_400.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: -2px;
+  background-size: 100% 100%;
+}
+
+
+@media (max-width: 760px) {
+  [calss^=error-icon-] {
+    width: 90px;
+    height: 81px;
+  }
+}
+.error-container {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .error-container {
+    padding: 20px;
+  }
+}
+.error-container .error-wrap {
+  border: 16px solid #eeeeee;
+  border-radius: 40px;
+  padding: 80px 20px;
+  width: 100%;
+  max-width: 1280px;
+}
+
+@media (max-width: 760px) {
+  .error-container .error-wrap {
+    border-width: 8px;
+    border-radius: 20px;
+    padding: 40px 20px;
+  }
+}
+.error-container .error-icon-wrap {
+  text-align: center;
+}
+
+.error-container .error-wrap > strong {
+  display: block;
+  font-size: 36px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .error-container .error-wrap > strong {
+    margin-top: 10px;
+    font-size: 20px;
+  }
+}
+.error-container .error-text {
+  text-align: center;
+  font-size: 16px;
+  color: #666666;
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .error-container .error-text {
+    margin-top: 20px;
+    font-size: 12px;
+  }
+}
+.error-container .error-btns {
+  margin-top: 56px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .error-container .error-btns {
+    margin-top: 30px;
+  }
+}
+.error-container .error-btns > * {
+  background: #135784;
+  color: #fff;
+  height: 60px;
+  font-size: 20px;
+  display: flex;
+  padding: 0 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+@media (max-width: 760px) {
+  .error-container .error-btns > * {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+.fc-blue a {
+  color: #135784 !important;
+}
+/*# sourceMappingURL=maps/error.css.map */

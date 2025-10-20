@@ -1,0 +1,151 @@
+@use "sass:map";
+@use '../utils' as *;
+
+
+.list-round{
+    > li{
+        position: relative;
+        color: #555555;
+        line-height: 1;
+        font-size: 17px;
+        padding-left: 11px;
+        line-height: 1.34;
+        +li{margin-top: 7px;}
+        &::after{
+            content:"";
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 8px;
+            background-color: #646464;
+            width: 2px;
+            height: 2px;
+        }
+        @media (max-width: map.get($media,lg)) {
+            font-size: 13px;
+        }
+        
+    }
+}
+.list-round.grids{
+    > li{
+        display: flex;
+        align-items: baseline;
+        
+        &.row-full{
+            display: block;
+            > span{margin-bottom: 5px;}
+        }
+        > span{
+            display: inline-flex;
+            gap:0 5px;
+            position: relative;
+            font-weight: 500;
+            color: #333;
+            width : 120px;
+            flex-shrink: 0;
+            &::after{content:":";}
+        }
+        @media (max-width: map.get($media,md)) {
+            > span{
+                width: 80px;
+            }
+        }
+    }
+}
+
+.list-round-grid{
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-gap: 8px;
+    @media (max-width: map.get($media,lg)) {
+        grid-template-columns: repeat(1,minmax(0,1fr));
+    }
+    // > li{
+    //     display: flex;
+    //     align-items: baseline;
+    //     > span{
+    //         display: inline-flex;
+    //         gap:0 5px;
+    //         position: relative;
+    //         font-weight: 500;
+    //         color: #333;
+    //         width : 120px;
+    //         flex-shrink: 0;
+    //         &::after{content:":";}
+    //     }
+    // }
+}
+
+
+.list-num{
+    list-style: decimal !important;
+    padding-left: 20px;
+    li{
+        color: #555555;
+        font-size: var(--font-size-content);
+        line-height: 1.45;
+        a{
+            text-decoration: underline;
+        }
+    }
+}
+
+.in-list{
+    line-height: 1;
+    dl{
+        &:not(:first-child){
+            margin-top: 8px;
+        }
+        display: flex;
+        gap:0 10px;
+        dt{
+            font-weight: 400;
+            color: #333;
+            width: 110px;
+            display: flex;
+            align-items: center;
+        }
+        dd{
+            color: #555555;
+            flex-grow: 1;
+            strong{
+                font-weight: 400;
+                color: #333;
+            }
+        }
+    }
+    .not-flex{
+        display: block;
+        dt{
+            padding-bottom: 10px;
+            @media (max-width: map.get($media,lg)) {
+                padding-bottom: 5px;
+            }
+        }
+    }
+}
+
+
+/* 목록 스타일 */
+.list-inside{
+    display: flex;
+    flex-direction: column;
+    gap: 10px 0;
+    li{
+        position: relative;
+        line-height: 1.3;
+        padding-left: 21px;
+
+        &::after{
+            content:"";
+            border-radius: 50%;
+            width: 9px;
+            aspect-ratio: 1;
+            background-color: #555;
+            position: absolute;
+            left: 0;
+            top: 4px;
+        }
+    }
+}

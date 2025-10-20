@@ -1,0 +1,164 @@
+@use "sass:map";
+@use '../utils' as *;
+
+
+#lay-container{
+    &:has(.startup-main){
+        padding-top: 0 !important;
+        .row,
+        .container{
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    }
+}
+.startup-main{
+    padding-bottom: 120px;
+    @media (max-width: map.get($media, md)) {
+        margin-top: 50px;
+        padding-bottom: 60px;
+    }
+    &-full{
+        background: url(#{$src}/support/startup-bg.png) no-repeat 50% 50%;
+        background-size: cover;
+        padding: 60px 20px 40px;
+        @media (max-width: map.get($media, lg)) {
+            padding-top: 40px;
+        }
+        h2{
+            text-align: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 25px;
+            padding-bottom: 40px;
+            br{display: none;}
+            @media (max-width: map.get($media, md)) {
+                font-size: 17px;
+                padding-bottom: 20px;
+                br{
+                    display: block;
+                }
+            }
+        }
+    }
+    .startup-grid{
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0, 1fr));
+        margin: 0 auto;
+        max-width: var(--max-width);
+        gap:0 30px;
+        @media (max-width: map.get($media, lg)) {
+            grid-template-columns: repeat(1,minmax(0, 1fr));
+            gap: 20px;
+        }
+        &-item{
+            border: 1px solid #d0d1d1;
+            background-color: rgba(255,255,255,0.9);
+            border-radius: 8px;
+            padding: 40px;
+            @media (max-width: map.get($media, lg)) {
+                padding: 20px;
+            }
+            .boxing{
+                background-color: #fff;
+                border: 1px solid #d8d8d8;
+                border-radius: 10px;
+                padding: 32px 40px 50px;
+                @media (max-width: map.get($media, lg)) {
+                    padding: 20px 20px 30px;
+                }
+            }
+            &-hgroup{
+                position: relative;
+                i{
+                    position: absolute;
+                    bottom: 1px;
+                    right: 20px;
+                    background-repeat: no-repeat;
+                    background-position: 0 0;
+                    &.v1{background-image: url(#{$src}/support/icon-main-1.png);width: 76px;height: 78px;}
+                    &.v2{background-image: url(#{$src}/support/icon-main-2.png);width: 71px;height: 71px;}
+                }
+                strong{
+                    border-bottom: 1px solid #e4e4e4;
+                    display: flex;
+                    align-items: center;
+                    line-height: 1;
+                    height: 80px;
+                    font-weight: 700;
+                    color: #000;
+                    background: url(#{$src}/support/check.png) no-repeat 0 50%;
+                    font-size: 21px;
+                    padding-left: 20px;
+                    @media (max-width: map.get($media, lg)) {
+                        font-size: 17px;
+                        height: 70px;
+                    }
+                }
+            }
+            &-text{
+                color: #1d1d1d;
+                line-height: 1.4;
+                margin: 40px 0;
+                font-size: 17px;
+                @media (max-width: map.get($media, lg)) {
+                    font-size: 13px;
+                    margin: 20px 0 30px;
+                    br{
+                        display: none;
+                    }
+                }
+            }
+            
+        }
+    }
+}
+.startup-sub-container{
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 0 30px;
+    margin: 0 auto;
+    max-width: var(--max-width);
+    padding-top: 40px;
+    @media (max-width: map.get($media, xl)) {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    @media (max-width: map.get($media, lg)) {
+        grid-template-columns: repeat(1,minmax(0,1fr));
+        gap: 20px;
+    }
+}
+.startup-sub-item{
+    border: 1px solid #d8d8d8;
+    background-color: #f7faf8;
+    border-radius: 8px;
+    padding: 40px;
+    @media (max-width: map.get($media, lg)) {
+        padding: 20px;
+    }
+    &-hgroup{
+        line-height: 1;
+        border-bottom: 1px solid #e4e4e4;
+        color: #000;
+        font-weight: 700;
+        font-size: 21px;
+        padding-bottom: 30px;
+        @media (max-width: map.get($media, lg)) {
+            font-size: 17px;
+            padding-bottom: 20px;
+        }
+    }
+    &-text{
+        color: #1d1d1d;
+        line-height: 1.4;
+        margin: 40px 0;
+        font-size: 17px;
+        @media (max-width: map.get($media, lg)) {
+            margin: 20px 0 30px;
+            font-size: 14px;
+        }
+    }
+    
+}

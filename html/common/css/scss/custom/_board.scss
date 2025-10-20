@@ -1,0 +1,17 @@
+@use "sass:map";
+@use '../utils' as *;
+
+/* 게시판 */
+.board-stat::after{
+    background-color: var(--brand-color);
+}
+.board-stat b{
+    color: var(--brand-color);
+}
+.tab-nav .active button, .tab-nav .active a{
+    border-color: var(--brand-color);
+    color: var(--brand-color);
+}
+.board-viwer .board-viwer_header > strong span, .board-viwer .board-viwer_header > h3 span{
+    color: var(--brand-color);
+}

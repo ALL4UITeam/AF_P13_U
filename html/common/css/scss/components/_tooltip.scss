@@ -1,0 +1,160 @@
+@use "sass:map";
+@use '../utils' as *;
+/*
+    툴팁기능
+*/
+.tooltip {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #2da34f;
+    //box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    //padding: 10px;
+    z-index: 10;
+    &-container{
+        position: relative;
+    }
+    &-header{
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #e4e4e4;
+        padding: 0 30px;
+        height: 70px;
+        h4{
+            color: #000;
+            font-weight: 700;
+            font-size: 21px;
+        }
+    }
+    #tooltip-body{
+        padding: 30px;
+    }
+    &-content{
+        overflow-y: auto;
+    }
+}
+
+#close-tooltip{
+    position: absolute;
+    right: 30px;
+    top: 25px;
+    width: 20px;
+    height: 20px;
+    i{
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 2px;
+            background: #000;
+            transform-origin: center;
+            border-radius: 4px;
+        }
+        &::before {
+        transform: translate(-50%, -50%) rotate(45deg);
+        }
+        &::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+        }
+    }
+}
+
+
+.ask-layer{
+    position: absolute;
+    border: 1px solid #333333;
+    background: rgba(0,0,0,0.6);
+    border-radius: 10px;
+    display: none;
+    max-width:500px;
+    margin-left: 10px;
+    margin-top: -20px;
+    &.active{
+        display: block;
+    }
+}
+.ask-cont{
+    position: relative;
+    padding: 25px;
+    padding-right: 70px;
+    // &::before {
+    //     content: "";
+    //     position: absolute;
+    //     top: 30px;
+    //     left: -10px;
+    //     width: 10px;
+    //     height: 13px;
+    //     background: url(#{$src}/misc/tool.png) no-repeat 0 0;
+    // }
+    color: #fff;
+    font-size: 17px;
+    .txt{
+       +ul{
+        margin-top: 25px;
+        @media (max-width:map.get($media,lg)) {
+            margin-top: 10px;
+        }
+       }
+    }
+    ul{
+        li{
+            line-height: 1.4;
+            display: flex;
+            gap: 0 4px;
+            width: 100%;
+            &::before{
+                content:"-";
+                flex-shrink: 1;
+            }
+        }
+    }
+    .btn-close-ask{
+        position: absolute;
+        right: 25px;
+        top: 25px;
+    }
+}
+
+.option-layer{
+    position: absolute;
+    border: 1px solid #333;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    display: none;
+    max-width: 110px;
+    &.active{
+        display: block;
+    }
+    ul{
+        li{
+            display: flex;
+            align-items: center;
+            gap:0 5px;
+            line-height: 1;
+            white-space: nowrap;
+            +li{
+                padding-top: 10px;
+            }
+            &::before{
+                content:"";
+                width: 2px;
+                height: 2px;
+                background-color: #333;
+                flex-grow: 0;
+            }
+            a,
+            button{
+                color: #333333;
+                font-size: 15px;
+            }
+        }
+    }
+}

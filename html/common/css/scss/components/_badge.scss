@@ -1,0 +1,96 @@
+@use "sass:map";
+@use '../utils' as *;
+.badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    width: 84px;
+    font-size: var(--button-fontsize-default);
+    height: var(--button-height-default);
+    border-radius: 7px;
+    font-weight: 400;
+    vertical-align: top;
+    &-xs{
+        height: var(--button-height-xs);
+        font-size: var(--button-fontsize-xs);
+        padding: 0 16px;
+    }
+    &-sm{
+        height: var(--button-height-sm);
+        font-size: var(--button-fontsize-sm);
+        padding: 0 16px;
+    }
+    &-lg{
+        height: var(--button-height-lg);
+        font-size: var(--button-fontsize-lg);
+        padding: 0 24px;
+        @media (max-width: map.get($media,lg)) {
+            padding: 0 20px;
+        }
+    }
+    &-xl{
+        height: var(--button-height-xl);
+        font-size: var(--button-fontsize-xl);
+        padding: 0 30px;
+        font-size: 19px;
+        @media (max-width: map.get($media,lg)) {
+            padding: 0 24px;
+            height: 48px;
+        }
+    }
+    @media (max-width: map.get($media,lg)) {
+        //padding: 5px 7px;
+        font-size: 13px;
+        height: 30px;
+    }
+    &-free{
+        padding: 0 20px;
+        width: auto;
+    }
+    &-white{
+        color: #555;
+        background-color: #fff;
+    }
+    &-gray{
+        color: #6c6c6c;
+        background-color: #f0f0f0;
+    }
+    &-secondary{
+        color: #555555;
+        background-color: #f6f6f6;
+    }
+    &-success{
+        color: #22793b;
+        background-color: #e1f0e9;
+    }
+    &-warning{
+        color: #dc9417;
+        background-color: #faf0de;
+    }
+    &-outline{
+        &-white{
+            border-radius: 100px;
+            background-color: #fff;
+            color: #555;
+            border: 1px solid #c6c6c6;
+        }
+        &-secondary{
+            border-radius: 100px;
+            background-color: #f6f6f6;
+            color: #555;
+            border: 1px solid #c6c6c6;
+        }
+        &-danger{
+            border-radius: 100px;
+            background-color: #d22c2c;
+            color: #fff;
+            border: 1px solid #d22c2c;
+        }
+    }
+}
+[class*="badge-"] {
+    &.round {
+        border-radius: 30px;
+    }
+}

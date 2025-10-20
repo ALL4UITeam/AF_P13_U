@@ -1,0 +1,10 @@
+@use "sass:map";
+@use '../utils' as *;
+
+@use './board';
+@use './fileupload';
+@use './input';
+@use './modal';
+@use './search';
+@use './pages';
+@use './table';

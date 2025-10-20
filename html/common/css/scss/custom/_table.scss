@@ -1,0 +1,23 @@
+
+.cs-table{
+    border-top: 2px solid #000;
+    &.table-bordered{
+        th,
+        td{
+            border-left: 1px solid #c6c6c6;
+            border-bottom: 1px solid #c6c6c6;
+            &:first-child{
+                border-left: 0;
+            }
+        }
+        tbody{
+            font-size: 17px;
+            th,
+            td{
+                &.border-left{
+                    border-left: 1px solid #c6c6c6;
+                }
+            }
+        }
+    }
+}

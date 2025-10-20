@@ -1,0 +1,88 @@
+@use "sass:map";
+@use '../utils' as *;
+
+.upload-ui{
+    position: relative;
+    display: flex;
+    gap:0 8px;
+    .hidden{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0.1;
+        overflow: hidden;
+    }
+    .file-name{
+        background-color: #fff;
+        border: 1px solid #c6c6c6;
+        display: flex;
+        align-items: center;
+        color: #8e8e8e;
+        padding: 0 20px;
+        font-size: 17px;
+        border-radius: 5px;
+        height: 48px;
+        flex: 1;
+        flex-wrap: wrap;
+        overflow: hidden;
+        gap:0 5px;
+        @media (max-width: map.get($media, lg)) {
+            height: 34px;
+            font-size: 12px;
+            padding: 0 10px;
+        }
+    }
+    .file-name-item{
+        display: inline-block;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .file-volume{
+        position: absolute;
+        right: 20px;
+        top: -20px;
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        color: #8e8e8e;
+        b{
+            font-weight: 400;
+            color: #555;
+        }
+        @media (max-width: map.get($media,lg)) {
+            font-size: 11px;
+            right: 10px;
+            top: -17px;
+        }
+    }
+    .ico-delete{
+        border-radius: 5px;
+        background-color: #fff;
+        border: 1px solid #c6c6c6;
+        width: 25px;
+        height: 25px;
+        background: url(/dfip/static/front/common/images/bss/icon-del.png) no-repeat 50% 50%;
+        @media (max-width: map.get($media,lg)) {
+            width: 20px;
+            height: 20px;
+            background-size: 10px auto;
+        }
+    }
+    label{
+        display: flex;
+        align-items: center;
+        border-radius: 5px;
+        background-color: #fff;
+        border: 1px solid #555555;
+        padding: 0 24px;
+        font-size: 17px;
+        flex-shrink: 0;
+        @media (max-width: map.get($media, lg)) {
+            height: 34px;
+            font-size: 12px;
+            padding: 0 12px;
+        }
+    }
+}

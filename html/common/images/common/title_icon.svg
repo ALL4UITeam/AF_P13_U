@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" viewBox="0 0 16 10">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #bdbdbd;
+      }
+
+      .cls-2 {
+        fill: #135784;
+        opacity: 0.8;
+      }
+    </style>
+  </defs>
+  <g id="title_icon">
+    <circle id="dot" class="cls-1" cx="5" cy="5" r="5"/>
+    <circle id="dot-2" data-name="dot" class="cls-2" cx="11" cy="5" r="5"/>
+  </g>
+</svg>

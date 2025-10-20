@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>디지털식품 플랫폼</title>
+    <script>
+        //if (window.innerWidth <= 1000) document.head.querySelector('meta[name="viewport"]').content = "width=1024";
+    </script>
+    <link rel="stylesheet" href="./common/css/reset.css" />
+    <link rel="stylesheet" href="./common/css/common.css" />
+    <link rel="stylesheet" href="./common/css/content.css" />
+    <link rel="stylesheet" href="./assets/css/ng2025.css" />
+    <link rel="stylesheet" href="./assets/css/ng-style.css" />
+    <link rel="stylesheet" href="./common/css/202510.css" />
+    <script src="/common/libjs/jquery.min.js"></script>
+    <script src="/common/libjs/jquery-ui.min.js"></script>
+    <script src="/common/js/datepicker.js"></script>
+    <script src="/common/js/common.js"></script>
+    <script src="./assets/js/vendor/gsap.min.js"></script>
+    <script src="./assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script src="./assets/js/vendor/ScrollToPlugin.min.js"></script>
+    <script type="module" src="./assets/js/all.js"></script>
+</head>
+<body>
+    <div id="wrap">
+        <header id="digital-header" class="dg-header">
+		    <div class="header-top">
+				<div class="row">
+					<div class="container">
+						<div class="header-brand-wrap">
+							<div class="subsidiary">
+								<a href="https://www.foodpolis.kr/" target="_blank" class="link1" title="새창 열림">한국식품산업클러스터진흥원</a>
+								<span class="line"></span>
+		                        <a href="https://www.foodpolis.kr/fbip/co/main.do" target="_blank" class="link2" title="새창 열림">푸드e음</a>
+							</div>
+						</div>
+						<div class="user-util">
+                            <a href="/dfip/fo/cms/mal/login/form.do" class="_login">로그인</a>
+                            <span class="bar"></span>
+                            <a href="/dfip/fo/cms/mal/regist/agree.do" target="_blank" class="_join">회원가입</a>
+                            <!-- <span class="bar"></span> -->
+							<span class="bar"></span>
+							<a href="https://foodpolis.nlobbygo.kr/" target="_blank" class="_join">방문예약</a>
+							<!-- <a href="javascript:void(0)" onclick="uiBookMarkOpen(this,'bookmark',null,event)">즐겨찾기</a> -->
+							<div class="screen-zoom">
+								<button type="button" class="zoomout"><span class="sr-only">화면 축소</span></button>
+								<span class="status-screen">100%</span>
+								<button type="button" class="zoomin"><span class="sr-only">화면 확대</span></button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- e: header-top -->
+			<div class="header-nav">
+				<nav class="nav-wrap">
+					<h1 class="brand"><a href="javascript:void(0)" onclick="movePage('/')" title="홈 바로가기"><span class="sr-only">디지털 식품정보플랫폼</span></a></h1>
+					<ul id="ngnb" class="gnb-wrap" style="height: 85px;">
+                        <li><a href="javascript:void(0)" onclick="movePage('')">식품정보</a>
+                            <div class="depth">
+                                <ul class="depth-wrap">
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/cvd/main/fdGuide.do')">식품정보 소개</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/ecs/providingFoodInfo/trd/list.do')">발간 보고서</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/ecs/providingFoodInfo/policy.do')">정책지원사업</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="javascript:void(0)" onclick="movePage('')">지원서비스</a>
+                            <div class="depth">
+                                <ul class="depth-wrap">
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/ecs/daemin/selectTeanCommAnno.do')">시험분석 의뢰</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/ecs/selectFaeqUseAnno.do')">시설장비 신청</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/fac/selectFcltList.do')">공유시설 서비스</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/eps/epsInfo.do')">전문가 서비스</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/edu/selectEduList.do')">교육지원 서비스</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/men/intro.do')">창업지원 서비스</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="javascript:void(0)" onclick="movePage('')">지원사업</a>
+                            <div class="depth">
+                                <ul class="depth-wrap">
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/bss/bns/viewBizList.do')">사업소개</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/bss/bns/usr/viewNotiList.do')">사업공고</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="javascript:void(0)" onclick="movePage('')">고객지원</a>
+                            <div class="depth">
+                                <ul class="depth-wrap">
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/ent/entSprt.do')">기업지원데스크</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/cms/cmn/cmnNtcMttr.do')">공지사항</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/cms/cmn/cmnFaq.do')">FAQ</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/cms/cmn/cmnQstnAns.do')">QnA</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/cms/cmn/cmnDtach.do')">자료실</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="javascript:void(0)" onclick="movePage('')">플랫폼 소개</a>
+                            <div class="depth">
+                                <ul class="depth-wrap">
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/ecs/selectFaltIntroUse2.do')">플랫폼 서비스 소개</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/ecs/selectFaltIntroUsePlan.do')">플랫폼 활용방법</a></li>
+                                    <li><a href="javascript:void(0)" onclick="movePage('/dfip/fo/cms/cmn/cmnDtachVdo.do')">홍보동영상</a></li>
+                                </ul>
+                            </div>
+                        </li>
+					</ul>
+					<div class="general-utils">
+						<button type="button" title="통합 검색창 열림" data-target="unifiedSerach" class="open-popup-btn btn-open-search"></button>
+						<button type="button" title="사이트맵 열림" data-target="sitemap" class="open-popup-btn btn-open-sitemap"></button>
+					</div>
+				</nav>
+				<div class="nav-bg" style="height: 0px;"></div>
+			</div>
+		</header>
+        <header class="mobile-header">
+            <div class="mobile-header-cotainer">
+            <div class="mobile-header-top">
+                <!-- 메인일 때  brand 노출-->
+                <!-- <h2 class="brand"><a href="/"><span class="sr-only"></span></a></h2> -->
+                <div class="easy-hgroup">
+                    <a href="/" class="home" title="홈 바로가기"><span class="sr-only">홈</span></a>
+                    <div class="easy-move-menu">
+                        <button type="button" class="toggle" title="메뉴 열기">
+                            <strong title="현재 페이지">사업공고 목록</strong>
+                        </button>
+                        <ul class="dropmenu">
+                            <li><a href="#">사업공고 목록</a></li>
+                            <li><a href="#">사업공고 상세</a></li>
+                            <li><a href="#">일반민원</a></li>
+                            <li><a href="#">시험분석 의뢰 신청</a></li>
+                            <li><a href="#">시설장비 상시 신청</a></li>
+                            <li><a href="#">시험분석 의뢰결과 재발급 안내</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="utils">
+                    <button type="button" title="즐겨찾기 추가" class="bookmark-actions">
+                        <span class="sr-only">즐겨찾기</span>
+                    </button>
+                    <button type="button" title="통합 검색창 열림" data-target="unifiedSerach" class="open-popup-btn open-search">
+                        <span class="sr-only">검색</span>
+                    </button>
+                    <button type="button" title="메뉴 열림" class="open-menu">
+                        <span class="sr-only">메뉴</span>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <div class="mobile-nav-top">
+                    <div class="user-prompt login-prompt">
+                        <a href="">로그인</a>을 해주세요
+                    </div>
+                    <div class="multi-group">
+                        <a href="" class="links">회원가입</a>
+                        <button type="button" class="close"></button>
+                    </div>
+                </div>
+                <ul id="mgnb">
+                    <li><a href="#">기업지원서비스</a>
+                        <div class="depth">
+                            <ul class="depth-wrap">
+                                <li><a href="#">사업소개</a></li>
+                                <li><a href="#">자가진단</a></li>
+                                <li><a href="#">사업공고</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="#">지원서비스</a>
+                        <div class="depth">
+                            <ul class="depth-wrap">
+                                <li><a href="#">개방형 장비 공동활용</a></li>
+                                <li><a href="#">전문가 서비스</a></li>
+                                <li><a href="#">공유시설서비스</a></li>
+                                <li><a href="#">교육지원서비스</a></li>
+                                <li><a href="#">창업지원서비스</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="#">융합데이터</a>
+                        <div class="depth">
+                            <ul class="depth-wrap">
+                                <li><a href="#">서비스소개</a></li>
+                                <li><a href="#">국내제품트렌드</a></li>
+                                <li><a href="#">국내판매트렌드</a></li>
+                                <li><a href="#">해외시장트렌드</a></li>
+                                <li><a href="#">식품산업지도</a></li>
+                                <li><a href="#">원료생산자현황</a></li>
+                                <li><a href="#">국내식품지도</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="#">고객지원</a>
+                        <div class="depth">
+                            <ul class="depth-wrap">
+                                <li><a href="#">기업지원데스크</a></li>
+                                <li><a href="#">공지사항</a></li>
+                                <li><a href="#">QnA</a></li>
+                                <li><a href="#">FAQ</a></li>
+                                <li><a href="#">진본문서 증명</a></li>
+                                <li><a href="#">서비스소개</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="#">서비스 소개</a></li>
+                </ul>
+            </nav>
+            </div>
+        </header>
+        <section class="subtop">
+            <div class="row">
+                <div class="container">
+                    <ul class="breadcrumb">
+                        <li><a href="/" title="홈 바로가기"><span class="sr-only">HOME</span></a></li>
+                        <li>마이페이지</li>
+                        <li>기업 지원사업</li>
+                    </ul>
+                    <h2 class="subtop-title">기업 지원사업</h2>
+                    <div class="subtop-utils">
+                        <button class="btn-share" title="화면 공유"><span class="sr-only">공유</span></button>
+                        <button class="btn-print" title="화면 출력"><span class="sr-only">프린트</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="lay-container" id="lay-container">
+            <div class="container">
+                <div class="mypage-wrap">
+                    <aside class="mypage-lnb">
+                        <nav class="lnb">
+                            <div class="home-direct-link">
+                                <a href="/dfip/fo/bss/viewMypageMain.do">Main</a>
+                            </div>
+                            <ul class="lnb-menu">
+                                <li class="lnb-item">
+                                    <a href="#" class="lnb-link">기업지원사업</a>
+                                    <ul class="lnb-submenu">
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">사업신청</a></li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">사업평가</a></li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">협약관리</a></li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">사업수행</a>
+                                            <ul class="lnb-subsubmenu">
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">진도관리</a></li>
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">계획서 변경</a></li>
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">예산집행</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">협약관리</a></li>
+                                    </ul>
+                                </li>
+                                <li class="lnb-item"><a href="#" class="lnb-link">융합데이터</a>
+                                    <ul class="lnb-submenu">
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">사업신청</a></li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">사업평가</a></li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">협약관리</a></li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">사업수행</a>
+                                            <ul class="lnb-subsubmenu">
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">진도관리</a></li>
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">계획서 변경</a></li>
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">예산집행</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">협약관리</a></li>
+                                    </ul>
+                                </li>
+                                <li class="lnb-item"><a href="#" class="lnb-link">관심, 맞춤정보</a></li>
+                                <li class="lnb-item"><a href="#" class="lnb-link">지원서비스</a>
+                                    <ul class="lnb-submenu">
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">시험분석</a>
+                                            <ul class="lnb-subsubmenu">
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">시험분석 목록</a></li>
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">시험분석 재발급 목록</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">시설장비</a>
+                                            <ul class="lnb-subsubmenu">
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">시설장비 사용목록</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">공유시설 및 장비</a>
+                                            <ul class="lnb-subsubmenu">
+                                                <li class="lnb-subsubitem"><a href="#" class="current lnb-subsublink">공유시설</a></li>
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">공유장비</a></li>
+                                                <li class="lnb-subsubitem"><a href="#" class="lnb-subsublink">벤처센터 장비예약</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">식품실무교육</a></li>
+                                        <li class="lnb-subitem"><a href="#" class="lnb-sublink">전문가활동이력</a></li>
+                                    </ul>
+                                </li>
+                                <li class="lnb-item"><a href="#" class="lnb-link">고객지원</a></li>
+                                <li class="lnb-item"><a href="#" class="lnb-link">메시지 관리</a></li>
+                                <li class="lnb-item"><a href="#" class="lnb-link">정보관리</a></li>
+                                <li class="lnb-item"><a href="#" class="lnb-link">즐겨찾기 관리</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    <div class="mypage-content">
+							
+                        <div class="mypage-title">
+                            <h2>관능평가지 관리 목록</h2>
+                        </div>	
+                        
+                        <div class="board-search-filter">
+                            <div>
+                                <form id="">
+                                    <div class="rows">
+                                        <strong>실험계획번호</strong>
+                                        <div class="search-input"><input type="text" maxlength="200" class="cs-input width100p" id="" name="" placeholder="검색어를 입력하세요"></div>
+                                    </div>
+                                    <div class="rows">
+                                        <strong>실험계획명</strong>
+                                        <div class="search-input"><input type="text" maxlength="200" class="cs-input width100p" id="" name="" placeholder="검색어를 입력하세요"></div>
+                                    </div>
+                                    <div class="rows">
+                                        <strong>관능평가일정</strong>
+                                        <div class="cs-datepicker-set">
+                                            <input type="text" class="js__datepicker js__date-from cs-input-date hasDatepicker" title="관능평가일정 시작일" maxlength="8" autocomplete="off">
+                                            <span></span>
+                                            <input type="text" class="js__datepicker js__date-to cs-input-date hasDatepicker" maxlength="8" title="관능평가일정 마지막일" autocomplete="off">
+                                        </div>
+                                    </div>
+                                    <div class="rows">
+                                        <strong>진행현황</strong>
+                                        <div class="search-input">
+                                            <select class="cs-input">
+                                                <option>전체</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div class="serach-buttons">
+                                    <button type="button" class="btn-search-reset" id="btn-init">초기화</button>
+                                    <button type="button" class="btn btn-primary">검색</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="board-utils-group">
+                            <div class="strong">총 <b id="totCnt">X</b>건</div>
+                        </div>
+                            
+                        <div class="board-list-text board-list-text-flex tac">
+                            <table id="">
+                                <caption>관능평가지 관리 목록</caption>
+                                <colgroup>
+                                    <col class="board-col-number">
+                                    <col class="width100">
+                                    <col>
+                                    <col class="width120">
+                                    <col class="width80">
+                                    <col class="width80">
+                                    <col class="width80">
+                                    <col class="width100">
+                                    <col class="width120">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">순번</th>
+                                        <th scope="col">실험계획번호</th>
+                                        <th scope="col">실험계획명</th>
+                                        <th scope="col">관능평가일정</th>
+                                        <th scope="col">시료 수<br>(건)</th>
+                                        <th scope="col">평가인원<br>(명)</th>
+                                        <th scope="col">평가그룹<br>(건)</th>
+                                        <th scope="col">진행현황</th>
+                                        <th scope="col">진행일자</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="mo-hidden">3</td>
+                                        <td>SO250403</td>
+                                        <td><a href="#" target="_self">지역별 지하수 관능평가</a></td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>미등록</td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mo-hidden">2</td>
+                                        <td>SO250402</td>
+                                        <td><a href="#" target="_self">용기 재질별 관능평가</a></td>
+                                        <td>2025-04-25 ~<br>2025-07-25</td>
+                                        <td>2</td>
+                                        <td>10</td>
+                                        <td>2</td>
+                                        <td>대상자등록</td>
+                                        <td>2025-04-28</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mo-hidden">2</td>
+                                        <td>SO250401</td>
+                                        <td><a href="#" target="_self">첨가물별 관능평가</a></td>
+                                        <td>2025-04-25 ~<br>2025-07-25</td>
+                                        <td>1</td>
+                                        <td>10</td>
+                                        <td>2</td>
+                                        <td>평가완료</td>
+                                        <td>2025-04-30</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                    <!-- // mypage-content -->
+                </div>
+            </div>
+        </div>
+        <!-- footer -->
+        <footer id="digital-footer" class="dg-footer">
+			<div class="row">
+				<div class="container content-container">
+					<div class="dg-footer-top">
+						<div class="logs">
+							<a href="/dfip" title="홈 바로가기" class="logo1"><span class="sr-only">디지털식품정보플랫폼</span></a>
+							<a href="https://www.foodpolis.kr/" target="_blank" title="새창 열림" class="logo2"><span class="sr-only">한국식품산업클러스터진흥원</span></a>
+							<a href="https://foodpolis.kr/fbip" target="_blank" title="새창 열림" class="logo3"><span class="sr-only">푸드e음</span></a>
+						</div>
+						<div class="related-sites">
+							<button type="button" class="related-toggle" title="관계사 목록 열림">관련기관 사이트</button>
+							<ul>
+								
+								<li><a href="https://www.foodpolis.kr/seniorfood/index" target="_blank" title="새창열림">고령친화산업지원센터</a></li>
+								
+								<li><a href="https://sauce.foodpolis.kr/" target="_blank" title="새창열림">소스산업화센터</a></li>
+								
+								<li><a href="https://fiis.foodpolis.kr/" target="_blank" title="새창열림">기업지원포털</a></li>
+								
+								<li><a href="https://www.foodpolis.kr/index.php" target="_blank" title="새창열림">한국식품산업클러스터진흥원</a></li>
+								
+							</ul>
+						</div>
+					</div>
+					<div class="dg-footer-infos">
+						<dl>
+							<dt>상호</dt>
+							<dd>한국식품산업클러스터진흥원</dd>
+						</dl>
+						<dl>
+							<dt>주소</dt>
+							<dd>(54576) 전라북도 익산시 왕궁면 국가식품로 100</dd>
+						</dl>
+						<dl>
+							<dt>사업자등록번호</dt>
+							<dd>138-82-05887</dd>
+						</dl>
+					</div>
+					<div class="dg-footer-support">
+						<div class="support-title">업무관련 문의</div>
+						<div class="support-phone-main">
+							<dl>
+								<dt>대표전화</dt>
+								<dd><a href="tel:063-720-0500">063-720-0500</a></dd>
+							</dl>
+							<dl>
+								<dt>지원사업 및 기타문의</dt>
+								<!-- <dd><a href="tel:02-1551-0511">02-1551-0511</a> (유료, 평일 9시-18시)</dd> -->
+								<dd><a href="tel:063-720-0500">063-720-0500</a> (유료, 평일 9시-18시)</dd>
+							</dl>
+							<dl>
+								<dt>시스템 기술문의</dt>
+								<dd><a href="tel:1551-0511">1551-0511</a> (유료, 평일 9시-18시)</dd>
+							</dl>
+						</div>
+					</div>
+				</div>
+				<div class="container link-container">
+					<ul class="link-list">
+						<li><a href="https://www.foodpolis.kr/web/public/policy/sub01.do" target="_blank"><strong>개인정보처리방침</strong></a></li>
+						<li><a href="#" onclick="movePage('/fo/cms/msm/cmsUtztnTrmsMain.do')">이용약관</a></li>
+						<li><a href="https://www.foodpolis.kr/web/public/policy/sub05.do" target="_blank">이메일주소무단수집거부</a></li>
+						<li><a href="#" onclick="event.preventDefault();event.stopPropagation();PopupUtils.sendPopup({url:'/cms/cmm/cmsPop/cmsComptPopup.popup', width:950})">호환성지원</a></li>
+						<li><a href="#" class="open-popup-btn" data-target="sitemap">사이트맵</a></li>
+						<li><a href="https://www.988.co.kr/foodpolis" target="_blank">원격지원</a></li>
+					</ul>
+
+					<div class="copy">© FOODPOLIS. All rights reserved.</div>
+				</div>
+			</div>
+		</footer>
+        <!-- footer -->
+        <div class="float">
+            <a href="#" class="alarm">
+                <span class="sr-only">알림</span>
+                <em title="미확인 알림수">8</em>
+            </a>
+            <a href="#" class="search"><span class="sr-only">공고 검색</span></a>
+            <button type="button" class="chatbot"><span class="sr-only">챗봇</span></button>
+            <button type="button" class="btnTop" title="맨 위로 이동"></button>
+        </div>
+
+        <div role="dialog" class="dialog gn-dialog" aria-hidden="true" id="unifiedSerach">
+            <h2>통합검색</h2>
+            <div class="search-wrapper">
+                <div class="search-container">
+                    <form>
+                        <fieldset>
+                            <legend class="sr-only">검색</legend>
+                            <span class="search-window">
+                                <input type="text" title="검색어 입력" placeholder="궁금한 식품정보를 찾아보세요.">
+                                <button type="submit"></button>
+                            </span>
+                        </fieldset>
+                    </form>
+                    <div class="hot-keyword">
+                        <h3>인기검색어</h3>
+                        <div class="list">
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                            <a href="#">#KOLAS 시험</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="close-popup-btn" title="통합검색 닫힘">
+                <span></span>
+            </button>
+        </div>
+        <div role="dialog" class="dialog gn-dialog" aria-hidden="true" id="sitemap">
+            <h2>사이트맵</h2>
+            <div class="sitemap-wrap">
+                <ul class="container sitemap-links">
+                    <li><a href="#">기업 지원사업</a>
+                        <ul class="depth nn">
+                            <li><a href="#">기업 지원사업 소개</a></li>
+                            <li><a href="#">기업 지원사업 목록</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">지원서비스</a>
+                        <ul class="depth">
+                            <li><a href="">지원 서비스 소개</a></li>
+                            <li><a href="">일반 민원 신청</a></li>
+                            <li><a href="">시험·분석 의뢰 신청</a></li>
+                            <li><a href="">시설·장비 사용 신청</a></li>
+                            <li><a href="">공유시설 사용 신청</a></li>
+                            <li><a href="">식품실무 교육신청</a></li>
+                            <li><a href="">전문가 등록</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">융합 데이터</a>
+                        <ul class="depth">
+                            <li><a href="#">식품산업 지도</a></li>
+                            <li><a href="#">원료생산 현황</a></li>
+                            <li><a href="#">제품 트렌드</a></li>
+                            <li><a href="#">판매 트렌드</a></li>
+                            <li><a href="#">해외시장 트렌드</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">정보 공유</a>
+                        <ul class="depth">
+                            <li><a href="">공지사항</a></li>
+                            <li><a href="">FAQ</a></li>
+                            <li><a href="">문의하기</a></li>
+                            <li><a href="">신규 데이터 신청</a></li>
+                            <li><a href="">자료실</a></li>
+                            <li><a href="">최신 식품 자료</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">플랫폼 소개</a>
+                        <ul class="depth">
+                            <li><a href="#">서비스 소개</a></li>
+                            <li><a href="#">정책 지원 사업 소개</a></li>
+                            <li><a href="#">홍보 동영상</a></li>
+                            <li><a href="#">이용 안내</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">마이페이지</a>
+                        <ul class="depth">
+                            <li><a href="#">나의 보드</a></li>
+                            <li><a href="">메시지 관리</a></li>
+                            <li><a href="">나의 문의 내역</a></li>
+                            <li><a href="">전문가 활동 이력</a></li>
+                            <li><a href="">맞춤 요청형 정보</a></li>
+                            <li><a href="">맞춤 분석형 정보</a></li>
+                            <li><a href="">개인정보 관리</a></li>
+                            <li><a href="">회원정보 수정</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <button type="button" class="close-popup-btn" title="사이트맵 닫힘">
+                <span></span>
+            </button>
+        </div>
+        <div class="overlay" id="overlay"></div>
+
+        <!-- 2024 후반기 과업 추가가 -->
+    </div>
+</body>
+
+</html>

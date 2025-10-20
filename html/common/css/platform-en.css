@@ -1,0 +1,88 @@
+
+.platform-main-intro h2 {
+font-size: 26px;
+letter-spacing:0px;
+}
+.platform-main-intro .text {
+font-size: 16px;
+}
+@media (max-width: 1024px) {
+    .platform-main-intro h2 {
+        font-size: 15px;
+    }
+    .platform-main-intro .text {
+        font-size: 12px;
+    }
+    
+}
+@media (max-width: 768px) {
+.platform-main-intro h2 {
+    letter-spacing: 6px;
+    font-size: 14px;
+}
+.platform-main-intro .text {
+    font-size: 10px;
+}
+}
+
+.platform-main-title strong {
+font-size: 25px;
+}
+@media (max-width: 1024px) {
+.platform-main-title strong {
+    font-size: 14px;
+}
+}
+
+
+.platform-main-user-card .text {
+font-size: 16px;
+}
+@media (max-width: 1024px) {
+.platform-main-user-card .text {
+    font-size: 13px;
+}
+}
+
+
+
+
+.platform-main-service-card .service-card .text strong {
+font-size: 17px;
+}
+@media (max-width: 1024px) {
+.platform-main-service-card .service-card .text strong {
+    font-size: 13px;
+}
+}
+.platform-main-service-card .service-card .text p {
+    font-size: 15px;
+}
+@media (max-width: 1024px) {
+.platform-main-service-card .service-card .text p {
+    font-size: 12px;
+}
+}
+
+.platform-main-dev-card .block-1 ul li {
+font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+    .platform-main-dev-card .block-1 ul li {
+        font-size: 12px;
+    }
+}
+
+.platform-main-dev-card .subject {
+font-size: 17px;
+}
+@media (max-width: 1024px) {
+.platform-main-dev-card .subject {
+    font-size: 14px;
+}
+}
+
+.platform-main-dev-card .block-2 .desc-grid > div{
+    font-size: 14px;
+}

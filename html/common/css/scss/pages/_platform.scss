@@ -1,0 +1,423 @@
+@use "sass:map";
+@use '../utils' as *;
+
+
+#lay-container{
+    &:has(.platform-main){
+        padding-top: 0 !important;
+        .row,
+        .container{
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    }
+}
+.platform-main{
+    @media (max-width: map.get($media,lg)) {
+        padding-top: 50px;
+    }
+    
+    &-intro{
+        height: 450px;
+        background: url(#{$src}/platform/bg.png) no-repeat 50% 50%;
+        background-size: cover;
+        .text-group{
+            text-align: center;
+            padding:75px 0 0;
+        }
+        h2{color: #fff;
+            font-size: 32px;
+            letter-spacing: 20px;
+            padding-bottom: 27px;
+        }
+        .text{
+            color: #fff;
+            line-height: 1.5;
+            font-size: 19px;
+            .mo-block{display: none;}
+        }
+        @media (max-width: map.get($media,lg)) {
+            height: auto;
+            .text-group{
+                padding: 40px 0 95px;
+            }
+            h2{
+                font-size: 18px;
+                padding-bottom: 13px;
+            }
+            .text{
+                font-size: 14px;
+                .mo-block{display: block;}
+                .mo-hidden{display: none;}
+            }
+        }
+        @media (max-width: map.get($media,md)) {
+            h2{
+                letter-spacing: 6px;
+                font-size: 14px;
+            }
+            .text{
+                font-size: 10px;
+            }
+        }
+    }
+    &-title{
+        padding-bottom: 40px;
+        text-align: center;
+        strong{
+            font-weight: 700;
+            color: #000;
+            line-height: 1;
+            font-size: 32px;
+        }
+        .desc{
+            padding-top: 10px;
+            line-height: 1.34;
+            font-size: 17px;
+            color: #555;
+        }
+        @media (max-width: map.get($media,lg)) {
+            padding-bottom: 20px;
+            strong{
+                font-size: 17px;
+            }
+            .desc{
+                font-size: 13px;
+            }
+        }
+    }
+    &-user{
+        padding: 80px 0 65px;
+        @media (max-width: map.get($media,lg)) {
+            padding: 30px 0;
+        }
+        &-card{
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap:0 30px;
+            margin: 0 auto;
+            max-width: var(--max-width);
+            @media (max-width: map.get($media,xl)) {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            @media (max-width: map.get($media,lg)) {
+                grid-template-columns: repeat(1,minmax(0,1fr));
+                gap: 10px 0;
+            }
+            .user-card{
+                border: 2px solid #2da34f;
+                box-shadow: 0 0 5px rgba(0,0,0,0.3);
+                border-radius: 10px;
+                padding: 40px;
+                @media (max-width: map.get($media,lg)) {
+                    padding: 20px;
+                }
+            }
+            .icon{
+                text-align: center;
+                border-bottom: 1px solid #e4e4e4;
+                padding-bottom: 12px;
+                margin-bottom: 13px;
+            }
+            .text{
+                text-align: center;
+                color: #24823f;
+                font-size: 21px;
+                @media (max-width: map.get($media,lg)) {
+                    font-weight: 700;
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+    &-service{
+        background-color: #f3f3f3;
+        padding: 40px 0;
+        &-card{
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap:15px 30px;
+            margin: 0 auto;
+            max-width: var(--max-width);
+            @media (max-width: map.get($media,xl)) {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            @media (max-width: map.get($media,lg)) {
+                grid-template-columns: repeat(1,minmax(0,1fr));
+                gap: 12px 0;
+            }
+            .service-card{
+                display: flex;
+                gap:0 40px;
+                background-color: #fff;
+                border-radius: 8px;
+                border: 1px solid #d8d8d8;
+                padding: 40px;
+                @media (max-width: map.get($media,lg)) {
+                    padding: 20px;
+                    gap: 0 20px;
+                }
+                .text{
+                    strong{
+                        display: block;
+                        font-size: 21px;
+                        padding-bottom: 13px;
+                        @media (max-width: map.get($media,lg)) {
+                            padding-bottom: 10px;
+                            font-size: 15px;
+                        }
+                    }
+                    p{
+                        color: #717171;
+                        font-size: 17px;
+                        @media (max-width: map.get($media,lg)) {
+                            font-size: 12px;
+                        }
+                    }
+                }
+                .icon{
+                    background-color: #f9f9f9;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 10px;
+                    width: 90px;height: 90px;
+                    flex-shrink: 0;
+                    @media (max-width: map.get($media,lg)) {
+                        width: 55px;
+                        height: 55px;
+                    }
+                }
+            }
+        }
+    }
+    &-dev{
+        padding-top: 65px;
+        margin: 0 auto;
+        max-width: var(--max-width);
+        @media (max-width: map.get($media,xl)) {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        @media (max-width: map.get($media,lg)) {
+            padding-top: 30px;
+        }
+        &-card{
+            display: flex;
+            position: relative;
+            gap: 0 30px;
+            @media (max-width: map.get($media,lg)) {
+                flex-direction: column;
+                gap: 30px 0;
+            }
+            .line-1{
+                background: url(#{$src}/platform/line.png) no-repeat 0 0;
+                width: 40px;height: 9px;
+                position: absolute;
+                left: 50%;
+                top: 120px;
+                transform: translateX(-50%);
+                @media (max-width: map.get($media,lg)) {
+                    display: none;
+                }
+            }
+            > div{
+                width: 50%;
+                @media (max-width: map.get($media,lg)) {
+                    width: 100%;
+                }
+            }
+            .block-1{
+                @media (max-width: map.get($media,lg)) {
+                    position: relative;
+                    &::after{
+                        content:"";
+                        display: block;
+                        background: url(#{$src}/platform/line.png) no-repeat 0 0;
+                        width: 40px;height: 9px;
+                        position: absolute;
+                        left: 50%;
+                        bottom: 0;
+                        transform: translate(-50%, 200%) rotate(90deg);
+                    }
+                }
+                ul{
+                    padding-top: 30px;
+                    @media (max-width: map.get($media,lg)) {
+                        padding-top: 15px;
+                    }
+                    li{
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: 1px solid #f0f0f0;
+                        border-radius: 8px;
+                        background-color: #f7faf8;
+                        height: 56px;
+                        font-size: 17px;
+                        +li{margin-top: 8px;}
+                        @media (max-width: map.get($media,lg)) {
+                            height: 35px;
+                            font-size: 13px;
+                            +li{
+                                margin-top: 5px;
+                            }
+                        }
+                    }
+                }
+            }
+            .block-2{
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                gap: 30px 0;
+                .line-2{
+                    background: url(#{$src}/platform/line.png) no-repeat 0 0;
+                    width: 40px;height: 9px;
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%) rotate(90deg);
+                }
+                .desc-grid{
+                    display: grid;
+                    grid-template-columns: repeat(3,minmax(0,1fr));
+                    padding-top: 30px;
+                    gap:0 8px;
+                    
+                    > div{
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: 1px solid #f0f0f0;
+                        border-radius: 8px;
+                        background-color: #f7faf8;
+                        text-align: center;
+                        height: 110px;
+                    }
+                    @media (max-width: map.get($media,lg)) {
+                        padding-top: 17px;
+                        > div{
+                            height: 70px;
+                        }
+                    }
+                    @media (max-width: map.get($media,md)) {
+                        > div{
+                            font-size: 11px;
+                        }
+                    }
+                }
+            }
+            .details{
+                border: 1px solid #2da34f;
+                border-radius: 8px;
+                padding: 27px 40px;
+                @media (max-width: map.get($media,lg)) {
+                    padding: 14px 20px;
+                }
+                
+            }
+            .subject{
+                text-align: center;
+                color: var(--brand-color);
+                border-bottom: 1px solid #e4e4e4;
+                font-weight: 700;
+                font-size: 21px;
+                padding-bottom: 10px;
+                @media (max-width: map.get($media,lg)) {
+                    font-size: 16px;
+                    padding-bottom: 7px;
+                }
+                i{
+                    display: inline-block;
+                }
+            }
+        }
+    }
+}
+
+.usage-guide{
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 30px;
+    @media (max-width: map.get($media,lg)) {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap:18px;
+    }
+    @media (max-width: map.get($media,md)) {
+        grid-template-columns: repeat(1,minmax(0,1fr));
+        gap:15px;
+    }
+    &-card{
+        
+        a{
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.2s ease;
+            &:hover,
+            &:focus{
+                border-color: var(--brand-color);
+                div{
+                    text-decoration: underline;
+                }
+            }
+            @media (max-width: map.get($media,md)) {
+                padding: 17px;
+            }
+        }
+        &-title{
+            border-bottom: 1px solid #ddd;
+            color: #000;
+            font-size: 21px;
+            height: 77px;
+            @media (max-width: map.get($media,md)) {
+                font-size: 17px;
+                height: 45px;
+            }
+            span{
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+        &-desc{
+            font-size: var(--font-size-body);
+            color: #555;
+            line-height: 1.3;
+            padding: 20px 0;
+            height: 80px;
+            @media (max-width: map.get($media,md)) {
+                padding: 14px 0;
+                height: 57px;
+            }
+            span{
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+        &-info{
+            display: flex;
+            align-items: center;
+            gap:0 12px;
+            font-size: var(--font-size-body);
+            span{
+                color: #717171;
+            }
+            .line{
+                display: inline-block;
+                width: 2px;height: 10px;
+                background-color: #e8e8e8;
+            }
+        }
+    }
+}

@@ -1,0 +1,275 @@
+@use "sass:map";
+@use '../utils' as *;
+.dg-footer{
+    background-color: #f4f5f6;
+    position:relative;
+    border-top: 1px solid #cdd1d5;
+    z-index: 9;
+    @media (max-width: map.get($media, lg)) {
+        padding-bottom: 70px;
+    }
+    .row{
+        @media (max-width: map.get($media, lg)) {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+    }
+    .content-container{
+        padding: 40px 0;
+    }
+    &-top{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .logs{
+            display: flex;
+            align-items: center;
+            gap:0 40px;
+            @media (max-width: map.get($media, lg)) {
+                gap: 0 20px;
+            }
+            a{
+                display: block;
+                background-repeat: no-repeat;
+                background-position: 50% 50%;
+            }
+            .logo1{
+                background-image: url(#{$src}/mi.png);
+                width: 233px;
+                height: 25px;
+                @media (max-width: map.get($media, lg)) {
+                    width: 125px;
+                    background-size: 100% auto;
+                }
+            }
+            .logo2{
+                background-image: url(#{$src}/mi-food.png);
+                width: 109px;
+                height: 20px;
+            }
+            .logo3{
+                background-image: url(#{$src}/mi-food2.png);
+                width: 45px;
+                height: 20px;
+            }
+        }
+    }
+    &-infos{
+        display: flex;
+        gap:0 20px;
+        align-items: center;
+        padding: 40px 0 20px;
+        dl{
+            display: flex;
+            align-content: center;
+            color: #1d1d1d;
+            font-size: 16px;
+            gap:0 10px;
+            dt{font-weight: 700;}
+        }
+        @media (max-width: map.get($media, lg)) {
+            flex-wrap: wrap;
+            padding: 20px 0 10px;
+            gap:7px;
+            dl{
+                font-size: 13px;
+                gap:0 5px;
+            }
+        }
+    }
+    &-support{
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+        width: 440px;
+        padding: 15px 20px;
+        @media (max-width: map.get($media, md)) {
+            width: 100%;
+            max-width: 440px;
+            padding: 12px;
+        }
+        .support-title{
+            color: #1d1d1d;
+            background: url(#{$src}/support-icon.png) no-repeat 0 50%;
+            line-height: 1;
+            font-weight: 700;
+            font-size: 19px;
+            padding-left: 30px;
+            line-height: 23px;
+            margin-bottom: 15px;
+            @media (max-width: map.get($media, md)) {
+                font-size: 15px;
+                padding-left: 20px;
+                margin-bottom: 10px;
+                background-size: 14px auto;
+            }
+        }
+        .support-phone-main{
+            dl{
+                +dl{margin-top: 10px;}
+                display: flex;
+                align-items: center;
+                gap:0 10px;
+                font-size: 16px;
+                dt{font-weight: 700;color: #1d1d1d;}
+                dd{
+                    color: #555555;
+                    span{
+                        padding: 0 6px;
+                    }
+                    a{
+                        color: #2da34f;
+                    }
+                }
+                @media (max-width: map.get($media, md)) {
+                    font-size: 13px;
+                    dd{
+                        span{
+                            padding: 0 3px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .link-container{
+        border-top: 1px solid #cdd1d5;
+        padding: 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        @media (max-width: map.get($media, lg)) {
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: baseline;
+            gap: 10px 0;
+        }
+    }
+    .copy{
+        color: #555555;
+        font-size: 15px;
+        @media (max-width: map.get($media, lg)) {
+            font-size: 12px;
+        }
+    }
+    .link-list{
+        display: flex;
+        flex-wrap: wrap;
+        line-height: 1;
+        gap:0 27px;
+        @media (max-width: map.get($media, lg)) {
+            gap: 10px;
+        }
+        li{
+            a{
+                font-size: 16px;
+                color: #1d1d1d;
+                transition: all 0.15s;
+                strong{
+                    color: #2da34f;
+                }
+                @media (max-width: map.get($media, lg)) {
+                    font-size: 13px;
+                }
+                &:hover{
+                    color: #2da34f;
+                }
+            }
+            &:not(:first-child){
+                position: relative;
+                padding-left: 27px;
+                @media (max-width: map.get($media, lg)) {
+                    padding-left: 10px;
+                }
+                &::after{
+                    content:"";
+                    display: inline-block;
+                    vertical-align: top;
+                    position: absolute;
+                    left: 0;
+                    top: 3px;
+                    width: 1px;
+                    height: 14px;
+                    background-color: #d9dcdf;
+                    @media (max-width: map.get($media, lg)) {
+                        height: 10px;
+                        top: 2px;
+                    }
+                }
+            }
+            @media (max-width: map.get($media, md)) {
+                &:nth-child(4){
+                    padding-left: 0;
+                    margin-left: 0;
+                    &::after{display: none;}
+                }
+            }
+        }
+    }
+    .related-sites{
+        position: relative;
+        width: 230px;
+        @media (max-width: map.get($media, lg)) {
+            display: none;
+        }
+        &:has(button.active){
+            button::after{
+                transform: rotate(0deg) translateY(-50%);
+            }
+            ul{
+                display: block;
+            }
+        }
+        button{
+            position: relative;
+            border-radius: 20px;
+            width: 100%;
+            height: 40px;
+            background-color: #464646;
+            color: #fff;
+            font-size: 15px;
+            display: block;
+            padding-left: 24px;
+            text-align: left;
+            &::after{
+                content:"";
+                display: block;
+                width: 12px;
+                height: 6px;
+                background: url(#{$src}/icon-related-arw.png) no-repeat;
+                transition: all 0.25s;
+                transform: rotate(180deg) translateY(50%);
+                position: absolute;
+                right: 24px;
+                top: 50%;
+            }
+        }
+        ul{
+            display: none;
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            border: 1px solid #2da34f;
+            padding: 20px;
+            border-radius: 20px;
+            li{
+                &:not(:first-child){
+                    border-top: 1px solid #ddd;
+                }
+                a{
+                    display: inline-flex;
+                    align-items: center;
+                    height: 40px;
+                    font-size: 14px;
+                    color: #808080;
+                    &:hover,
+                    &:focus{
+                        color: #000;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,45 @@
+@use "sass:map";
+@use '../utils' as *;
+
+
+/* 파일첨부 커스텀 */
+.com-files-list{
+    flex-direction: column;
+    > li,
+    .file_item{
+        width: 100%;
+        flex:auto;
+        > a,
+        > strong{
+            align-items: flex-start;
+            border-color: #bebebe;
+            background: #ececec;
+            font-size: 15px;
+            &::before{
+                display: inline-flex;
+                vertical-align: middle;
+                transform: translateY(3px);
+                background: url(#{$src}/icon-files.png) no-repeat;
+                width: 12px;
+                height: 14px;
+            }
+        }
+        button{
+            border-color: #bebebe;
+            background: #ececec;
+        }
+    }
+}
+
+.files-info{
+    color: #888;
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.34;
+}
+.com-files-list li > a, .com-files-list li > strong{
+    background-color: #f3f4f5;
+    color: #8e8e8e;
+    border-color: #f0f0f0;
+}
+
